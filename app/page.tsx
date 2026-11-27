@@ -1,0 +1,379 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  Bell,
+  Clock,
+  FileLock2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { ReturnRadarLogo } from "@/components/ui/logo";
+import { HeroRadarVisual } from "@/components/landing/hero-radar";
+import {
+  FaqAccordion,
+  LandingCtaGroup,
+  MobileLandingMenu,
+  ScrollReveal,
+  Tilt3DCard,
+  type FaqItem,
+} from "@/components/landing/landing-interactive";
+
+export const metadata: Metadata = {
+  title: "ReturnRadar | Never lose track of a return window or warranty",
+  description:
+    "Add a purchase in under 15 seconds, keep invoices private, and get 9:00 AM email and web push reminders before return or warranty deadlines pass.",
+};
+
+const SELLERS = ["Amazon India", "Flipkart", "Myntra", "Croma", "Any seller"];
+
+const FEATURES = [
+  {
+    icon: Clock,
+    title: "Returns-first dashboard",
+    description:
+      "Short return and replacement windows stay at the top so nothing quietly expires.",
+  },
+  {
+    icon: Sparkles,
+    title: "15-second capture & presets",
+    description:
+      "Pick a seller and category to preview typical return windows, or set your own dates.",
+  },
+  {
+    icon: FileLock2,
+    title: "Private invoice vault",
+    description:
+      "Store JPG, PNG, WebP, or PDF invoices privately with 60-second signed links.",
+  },
+  {
+    icon: Bell,
+    title: "9:00 AM email & push alerts",
+    description:
+      "Timely reminders 3 days, 1 day, and on the day for returns; 30 and 7 days for warranties.",
+  },
+];
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Add a purchase in 15 seconds",
+    description:
+      "Enter product name, seller, price, and date. Optionally attach your invoice photo or PDF.",
+  },
+  {
+    step: "02",
+    title: "Get reminded before it closes",
+    description:
+      "ReturnRadar schedules email and web push alerts at 9:00 AM in your timezone.",
+  },
+  {
+    step: "03",
+    title: "Mark returned or kept",
+    description:
+      "Returning cancels remaining alerts. Keeping marks the return done while warranty tracking continues.",
+  },
+];
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "Is ReturnRadar free to use?",
+    answer:
+      "Yes. ReturnRadar is built for personal purchase, return, and warranty tracking with no paid tiers or clutter.",
+  },
+  {
+    question: "Are my invoices and purchase details private?",
+    answer:
+      "Yes. Every table uses Row Level Security scoped to your account, and invoices live in a private storage bucket served only via 60-second signed URLs.",
+  },
+  {
+    question: "How do seller policy presets work?",
+    answer:
+      "When you select a supported seller and category (like Amazon India, Flipkart, Myntra, or Croma), ReturnRadar shows a provisional suggestion with a link to the official policy. You choose whether to apply, edit, or ignore it.",
+  },
+  {
+    question: "Can I customize when reminders are sent?",
+    answer:
+      "Yes. In Settings you can change your timezone, toggle email or web push channels, and customize your return and warranty reminder day offsets.",
+  },
+];
+
+export default function LandingPage() {
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      {/* Top Nav */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
+          <Link
+            href="/"
+            className="flex min-h-[44px] items-center rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+          >
+            <ReturnRadarLogo variant="mark" size={28} />
+          </Link>
+
+          <nav
+            aria-label="Landing sections"
+            className="hidden items-center gap-6 text-body text-[var(--text-muted)] md:flex"
+          >
+            <a href="#features" className="hover:text-[var(--text)]">
+              Features
+            </a>
+            <a href="#how-it-works" className="hover:text-[var(--text)]">
+              How it works
+            </a>
+            <a href="#faq" className="hover:text-[var(--text)]">
+              FAQ
+            </a>
+          </nav>
+
+          <div className="hidden md:block">
+            <LandingCtaGroup variant="nav" />
+          </div>
+          <MobileLandingMenu />
+        </div>
+      </header>
+
+      <main>
+        {/* 01. Hero */}
+        <section className="mx-auto grid max-w-[1360px] items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 lg:gap-12 lg:px-10 lg:py-20">
+          <div className="animate-fade-up flex flex-col items-start gap-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-caption font-semibold text-[var(--text)]">
+              <span
+                className="h-2 w-2 rounded-full bg-[var(--urgent)] animate-pulse"
+                aria-hidden="true"
+              />
+              Track. Be Notified. Stay Covered.
+            </span>
+
+            <h1 className="text-heading text-[var(--text)] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[48px]">
+              Never lose track of a return window or warranty again.
+            </h1>
+
+            <p className="text-body text-[var(--text-muted)]">
+              Add a purchase in under 15 seconds, keep your invoices in one
+              private place, and get reminded before a deadline passes.
+            </p>
+
+            <LandingCtaGroup variant="hero" />
+          </div>
+
+          {/* Interactive Live Radar Scope */}
+          <HeroRadarVisual />
+        </section>
+
+        {/* 02. Supported Sellers Bar */}
+        <section className="border-y border-[var(--border)] bg-[var(--surface)] py-6">
+          <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-10">
+            <span className="text-overline text-[var(--text-muted)]">
+              Built for Indian shoppers
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {SELLERS.map((seller) => (
+                <span
+                  key={seller}
+                  className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1 text-caption font-semibold text-[var(--text)]"
+                >
+                  {seller}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 03 & 04. Problem -> Solution */}
+        <section className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
+          <ScrollReveal>
+            <div className="grid gap-4 md:grid-cols-2">
+              <Tilt3DCard>
+                <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
+                  <span className="text-overline text-[var(--text-muted)]">
+                    The problem
+                  </span>
+                  <h2 className="text-title text-[var(--text)]">
+                    Return windows close quietly. Invoices disappear.
+                  </h2>
+                  <p className="text-body text-[var(--text-muted)]">
+                    You buy electronics, appliances, or fashion online, then realize
+                    the 7-day replacement window ended yesterday, or a warranty claim
+                    fails months later because the PDF bill is buried in email.
+                  </p>
+                </div>
+              </Tilt3DCard>
+
+              <Tilt3DCard>
+                <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
+                  <span className="text-overline text-[var(--urgent)]">
+                    The solution
+                  </span>
+                  <h2 className="text-title text-[var(--text)]">
+                    One calm place for deadlines and bills.
+                  </h2>
+                  <p className="text-body text-[var(--text-muted)]">
+                    Log a purchase in seconds, see your return and warranty countdowns
+                    at a glance, attach the invoice privately, and let ReturnRadar
+                    nudge you at 9:00 AM before a window closes.
+                  </p>
+                </div>
+              </Tilt3DCard>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 05. Features */}
+        <section
+          id="features"
+          className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 md:py-12"
+        >
+          <ScrollReveal>
+            <div className="mb-6 flex flex-col gap-1">
+              <span className="text-overline text-[var(--text-muted)]">
+                Features
+              </span>
+              <h2 className="text-heading text-[var(--text)]">
+                Focused on what actually matters
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {FEATURES.map((feat) => {
+                const Icon = feat.icon;
+                return (
+                  <Tilt3DCard key={feat.title}>
+                    <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--bg)] text-[var(--text)]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="text-title text-[var(--text)]">
+                        {feat.title}
+                      </h3>
+                      <p className="text-caption text-[var(--text-muted)]">
+                        {feat.description}
+                      </p>
+                    </div>
+                  </Tilt3DCard>
+                );
+              })}
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 06. How It Works */}
+        <section
+          id="how-it-works"
+          className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 md:py-16"
+        >
+          <ScrollReveal>
+            <div className="mb-6 flex flex-col gap-1">
+              <span className="text-overline text-[var(--text-muted)]">
+                How it works
+              </span>
+              <h2 className="text-heading text-[var(--text)]">
+                Three steps, zero chore
+              </h2>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-3">
+              {STEPS.map((item) => (
+                <Tilt3DCard key={item.step}>
+                  <div className="flex h-full flex-col gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
+                    <span className="text-display text-[var(--urgent)]">
+                      {item.step}
+                    </span>
+                    <h3 className="text-title text-[var(--text)]">
+                      {item.title}
+                    </h3>
+                    <p className="text-body text-[var(--text-muted)]">
+                      {item.description}
+                    </p>
+                  </div>
+                </Tilt3DCard>
+              ))}
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 07. FAQ */}
+        <section
+          id="faq"
+          className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 md:py-12"
+        >
+          <ScrollReveal>
+            <div className="mb-6 flex flex-col gap-1">
+              <span className="text-overline text-[var(--text-muted)]">FAQ</span>
+              <h2 className="text-heading text-[var(--text)]">
+                Common questions
+              </h2>
+            </div>
+
+            <FaqAccordion items={FAQ_ITEMS} />
+          </ScrollReveal>
+        </section>
+
+        {/* 08. Final CTA */}
+        <section className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
+          <ScrollReveal>
+            <Tilt3DCard>
+              <div className="flex flex-col items-start justify-between gap-6 rounded-[12px] bg-[var(--primary)] p-8 text-[var(--on-primary)] md:flex-row md:items-center">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-caption opacity-80">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    <span>Private by default · Installable PWA</span>
+                  </div>
+                  <h2 className="text-heading">
+                    Track. Be Notified. Stay Covered.
+                  </h2>
+                  <p className="text-body opacity-85">
+                    Start tracking your purchases and invoices in under 15 seconds.
+                  </p>
+                </div>
+                <LandingCtaGroup variant="banner" />
+              </div>
+            </Tilt3DCard>
+          </ScrollReveal>
+        </section>
+      </main>
+
+      <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-8">
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-6 px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center rounded-[10px]"
+            >
+              <ReturnRadarLogo variant="mark" size={22} />
+            </Link>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-5 text-caption font-medium text-[var(--text-muted)]"
+            >
+              <a href="#features" className="hover:text-[var(--text)]">
+                Features
+              </a>
+              <a href="#how-it-works" className="hover:text-[var(--text)]">
+                How it works
+              </a>
+              <a href="#faq" className="hover:text-[var(--text)]">
+                FAQ
+              </a>
+              <Link href="/login" className="hover:text-[var(--text)]">
+                Sign in
+              </Link>
+              <Link href="/signup" className="hover:text-[var(--text)]">
+                Get started
+              </Link>
+              <Link href="/privacy" className="hover:text-[var(--text)]">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="hover:text-[var(--text)]">
+                Terms
+              </Link>
+            </nav>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-4 text-caption text-[var(--text-muted)]">
+            <span>© 2026 ReturnRadar. All rights reserved.</span>
+            <span>Track. Be Notified. Stay Covered.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

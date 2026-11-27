@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FAF7F2;          /* page */
+  --surface: #FFFFFF;     /* cards, inputs */
+  --border: #E8E2DA;
+  --text: #24211F;        /* Espresso */
+  --text-muted: #6B635C;
+  --primary: #24211F;     /* buttons, active tab */
+  --on-primary: #FAF7F2;
+  --urgent: #E85D3F;      /* Burnt Coral */
+  --urgent-tint: #FCE9E4;
+  --soon: #F4D06F;        /* Butter Yellow */
+  --soon-tint: #FDF4D9;
+  --safe: #4E9F6E;
+  --safe-tint: #E6F3EA;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-urgent: var(--urgent);
+  --color-urgent-tint: var(--urgent-tint);
+  --color-soon: var(--soon);
+  --color-soon-tint: var(--soon-tint);
+  --color-safe: var(--safe);
+  --color-safe-tint: var(--safe-tint);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-card: 12px;
+  --radius-control: 10px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Section 7 Typography Scale */
+.text-overline {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.text-caption {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.text-body {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.text-heading {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+.text-display {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

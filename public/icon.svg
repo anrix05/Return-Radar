@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="radar-sweep" x1="256" y1="256" x2="410" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E85D3F" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E85D3F" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="sweep-clip">
+      <path d="M 262 232 L 366 128 A 148 148 0 0 1 408 256 L 262 256 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="#FAF7F2"/>
+
+  <!-- Radar sweep glow -->
+  <circle cx="262" cy="232" r="148" fill="url(#radar-sweep)" clip-path="url(#sweep-clip)"/>
+
+  <!-- Concentric Espresso radar arcs -->
+  <!-- Outer ring -->
+  <path
+    d="M 138 308 A 146 146 0 1 1 286 376"
+    stroke="#24211F"
+    stroke-width="18"
+    stroke-linecap="round"
+  />
+  <!-- Middle ring -->
+  <path
+    d="M 164 252 A 102 102 0 0 1 334 162"
+    stroke="#24211F"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 358 200 A 102 102 0 0 1 286 332"
+    stroke="#24211F"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+  <!-- Inner ring -->
+  <path
+    d="M 206 218 A 58 58 0 0 1 284 178"
+    stroke="#24211F"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 318 220 A 58 58 0 0 1 282 286"
+    stroke="#24211F"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+
+  <!-- Radar sweep needle & center dot -->
+  <line
+    x1="262"
+    y1="232"
+    x2="356"
+    y2="138"
+    stroke="#E85D3F"
+    stroke-width="20"
+    stroke-linecap="round"
+  />
+  <circle cx="262" cy="232" r="20" fill="#E85D3F"/>
+
+  <!-- Isometric parcel box (bottom-left foreground) -->
+  <g transform="translate(86, 224)">
+    <!-- Cream halo behind box so it cleanly separates from radar arcs -->
+    <path
+      d="M 96 6 L 182 52 L 182 146 L 96 194 L 10 146 L 10 52 Z"
+      fill="#FAF7F2"
+      stroke="#FAF7F2"
+      stroke-width="16"
+      stroke-linejoin="round"
+    />
+    <!-- Top face -->
+    <path
+      d="M 96 10 L 178 54 L 96 98 L 14 54 Z"
+      fill="#E85D3F"
+      stroke="#FAF7F2"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+    <!-- Left face -->
+    <path
+      d="M 14 54 L 96 98 L 96 188 L 14 144 Z"
+      fill="#E85D3F"
+      stroke="#FAF7F2"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+    <!-- Right face -->
+    <path
+      d="M 178 54 L 96 98 L 96 188 L 178 144 Z"
+      fill="#E85D3F"
+      stroke="#FAF7F2"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+    <!-- Butter Yellow packing tape -->
+    <path
+      d="M 122 24 L 148 38 L 68 83 L 42 69 Z"
+      fill="#F4D06F"
+    />
+    <path
+      d="M 42 69 L 68 83 L 68 134 L 42 120 Z"
+      fill="#F4D06F"
+    />
+    <!-- Crisp inner edge highlights -->
+    <path
+      d="M 14 54 L 96 98 L 178 54 M 96 98 L 96 188"
+      stroke="#FAF7F2"
+      stroke-width="5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
