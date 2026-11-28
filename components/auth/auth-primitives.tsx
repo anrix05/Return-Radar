@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
+import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, type InputProps } from "@/components/ui/input";
+import { RadarSpinner } from "@/components/ui/radar-spinner";
 
 export function GoogleMark() {
   return (
@@ -47,7 +48,7 @@ export function GoogleAuthButton({
       disabled={loading || disabled}
     >
       {loading ? (
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        <RadarSpinner size="sm" />
       ) : (
         <GoogleMark />
       )}
@@ -124,3 +125,4 @@ export function AuthFormError({
     </div>
   );
 }
+

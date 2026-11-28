@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { mapAuthError } from "@/lib/auth-helpers";
 import { signUpSchema, type SignUpInput } from "@/lib/validators/auth";
@@ -18,6 +18,7 @@ import {
 } from "@/components/auth/auth-primitives";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { RadarSpinner } from "@/components/ui/radar-spinner";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -170,10 +171,7 @@ export default function SignUpPage() {
             >
               {isSubmitting ? (
                 <>
-                  <Loader2
-                    className="h-4 w-4 animate-spin"
-                    aria-hidden="true"
-                  />
+                  <RadarSpinner size="sm" />
                   <span>Creating account…</span>
                 </>
               ) : (

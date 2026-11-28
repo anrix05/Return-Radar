@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { getSafeNextPath, mapAuthError } from "@/lib/auth-helpers";
 import { signInSchema, type SignInInput } from "@/lib/validators/auth";
@@ -18,6 +18,7 @@ import {
 } from "@/components/auth/auth-primitives";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { RadarSpinner } from "@/components/ui/radar-spinner";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -236,10 +237,7 @@ function LoginFormContent() {
           >
             {isSubmitting ? (
               <>
-                <Loader2
-                  className="h-4 w-4 animate-spin"
-                  aria-hidden="true"
-                />
+                <RadarSpinner size="sm" />
                 <span>Signing in…</span>
               </>
             ) : (

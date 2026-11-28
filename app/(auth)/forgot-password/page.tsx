@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { mapAuthError } from "@/lib/auth-helpers";
 import {
@@ -15,6 +15,7 @@ import { AuthLayout } from "@/components/auth/auth-layout";
 import { AuthFormError } from "@/components/auth/auth-primitives";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { RadarSpinner } from "@/components/ui/radar-spinner";
 
 export default function ForgotPasswordPage() {
   const [formError, setFormError] = React.useState<string | null>(null);
@@ -124,10 +125,7 @@ export default function ForgotPasswordPage() {
             >
               {isSubmitting ? (
                 <>
-                  <Loader2
-                    className="h-4 w-4 animate-spin"
-                    aria-hidden="true"
-                  />
+                  <RadarSpinner size="sm" />
                   <span>Sending reset link…</span>
                 </>
               ) : (
@@ -140,3 +138,4 @@ export default function ForgotPasswordPage() {
     </AuthLayout>
   );
 }
+

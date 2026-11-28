@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { mapAuthError } from "@/lib/auth-helpers";
 import {
@@ -18,6 +17,7 @@ import {
   PasswordInput,
 } from "@/components/auth/auth-primitives";
 import { Button } from "@/components/ui/button";
+import { RadarSpinner } from "@/components/ui/radar-spinner";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -111,10 +111,7 @@ export default function ResetPasswordPage() {
           >
             {isSubmitting ? (
               <>
-                <Loader2
-                  className="h-4 w-4 animate-spin"
-                  aria-hidden="true"
-                />
+                <RadarSpinner size="sm" />
                 <span>Updating password…</span>
               </>
             ) : (
@@ -126,3 +123,4 @@ export default function ResetPasswordPage() {
     </AuthLayout>
   );
 }
+
