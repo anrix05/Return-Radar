@@ -335,7 +335,6 @@ export function PurchaseForm({
         );
         setSubmitting(false);
         router.push(`/purchases/${result.data.id}`);
-        router.refresh();
         return;
       }
     }
@@ -346,7 +345,6 @@ export function PurchaseForm({
       "success"
     );
     router.push(`/purchases/${result.data.id}`);
-    router.refresh();
   };
 
   return (

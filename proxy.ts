@@ -42,17 +42,17 @@ export async function proxy(request: NextRequest) {
   });
 
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
 
-  if (!user && isProtected) {
+  if (!session && isProtected) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
-  if (user && isAuthRoute) {
+  if (session && isAuthRoute) {
     const homeUrl = request.nextUrl.clone();
     homeUrl.pathname = "/home";
     return NextResponse.redirect(homeUrl);

@@ -146,10 +146,15 @@ export async function lookupViaDuckDuckGo(q: string): Promise<string | null> {
 export async function lookupProductImage(q: string): Promise<string | null> {
   const clean = q.trim().slice(0, 100);
   if (clean.length < 2) return null;
-  return (
-    (await lookupViaSerper(clean)) ??
-    (await lookupViaGoogleCse(clean)) ??
-    (await lookupViaBingImages(clean)) ??
-    (await lookupViaDuckDuckGo(clean))
-  );
+
+  // Use configured API directly so we never stall on blocked HTML scrapers
+  if (process.env.SERPER_API_KEY) {
+    return lookupViaSerper(clean);
+  }
+  if (process.env.GOOGLE_CSE_API_KEY && process.env.GOOGLE_CSE_CX) {
+    const cse = await lookupViaGoogleCse(clean);
+    if (cse) return cse;
+  }
+
+  return (await lookupViaBingImages(clean)) ?? (await lookupViaDuckDuckGo(clean));
 }

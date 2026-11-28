@@ -70,22 +70,27 @@ export async function createPurchaseAction(
     };
   }
 
-  const resolvedImageUrl =
-    parsed.data.image_url ?? (await lookupProductImage(parsed.data.product_name));
+  const purchaseId = String(data);
 
-  if (resolvedImageUrl) {
-    await supabase
-      .from("purchases")
-      .update({ image_url: resolvedImageUrl })
-      .eq("id", String(data))
-      .eq("user_id", user.id);
-  }
-
-  await syncRemindersForPurchase(supabase, user.id, String(data));
+  await Promise.all([
+    (async () => {
+      const resolvedImageUrl =
+        parsed.data.image_url ??
+        (await lookupProductImage(parsed.data.product_name));
+      if (resolvedImageUrl) {
+        await supabase
+          .from("purchases")
+          .update({ image_url: resolvedImageUrl })
+          .eq("id", purchaseId)
+          .eq("user_id", user.id);
+      }
+    })(),
+    syncRemindersForPurchase(supabase, user.id, purchaseId),
+  ]);
 
   revalidatePath("/home");
   revalidatePath("/purchases");
-  return { ok: true, data: { id: String(data) } };
+  return { ok: true, data: { id: purchaseId } };
 }
 
 /**
@@ -145,15 +150,16 @@ export async function updatePurchaseAction(
     };
   }
 
-  if (parsed.data.image_url !== undefined) {
-    await supabase
-      .from("purchases")
-      .update({ image_url: parsed.data.image_url })
-      .eq("id", idCheck.data)
-      .eq("user_id", user.id);
-  }
-
-  await syncRemindersForPurchase(supabase, user.id, idCheck.data);
+  await Promise.all([
+    parsed.data.image_url !== undefined
+      ? supabase
+          .from("purchases")
+          .update({ image_url: parsed.data.image_url })
+          .eq("id", idCheck.data)
+          .eq("user_id", user.id)
+      : Promise.resolve(),
+    syncRemindersForPurchase(supabase, user.id, idCheck.data),
+  ]);
 
   revalidatePath("/home");
   revalidatePath("/purchases");
