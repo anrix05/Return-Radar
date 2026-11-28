@@ -14,7 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { ReturnRadarLogo } from "@/components/ui/logo";
 import { HeroRadarVisual } from "@/components/landing/hero-radar";
-import { ProductPreviewFrames } from "@/components/landing/product-preview";
+import { ProductPreviewSection } from "@/components/landing/product-preview";
 import {
   FadeUpSection,
   FaqAccordion,
@@ -346,18 +346,12 @@ export default function LandingPage() {
         </section>
 
         {/* 4.5 Product preview */}
-        <section className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+        <section
+          id="product-preview"
+          className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}
+        >
           <FadeUpSection>
-            <div className="mb-8 flex flex-col gap-1">
-              <span className="text-overline text-[var(--text-muted)]">
-                See it in action
-              </span>
-              <h2 className="text-[26px] font-bold leading-[32px] text-[var(--text)] md:text-[32px] md:leading-[40px]">
-                Your deadlines, in order of urgency
-              </h2>
-            </div>
-
-            <ProductPreviewFrames />
+            <ProductPreviewSection />
           </FadeUpSection>
         </section>
 
