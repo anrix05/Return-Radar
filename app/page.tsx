@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { ReturnRadarLogo } from "@/components/ui/logo";
 import { HeroRadarVisual } from "@/components/landing/hero-radar";
 import {
+  FadeUpSection,
   FaqAccordion,
   LandingCtaGroup,
   MobileLandingMenu,
@@ -296,43 +297,39 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 03 & 04. Problem -> Solution */}
-        <section className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
-          <ScrollReveal>
+        {/* 4.4 Problem and solution */}
+        <section className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+          <FadeUpSection>
             <div className="grid gap-4 md:grid-cols-2">
-              <Tilt3DCard>
-                <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
-                  <span className="text-overline text-[var(--text-muted)]">
-                    The problem
-                  </span>
-                  <h2 className="text-title text-[var(--text)]">
-                    Return windows close quietly. Invoices disappear.
-                  </h2>
-                  <p className="text-body text-[var(--text-muted)]">
-                    You buy electronics, appliances, or fashion online, then realize
-                    the 7-day replacement window ended yesterday, or a warranty claim
-                    fails months later because the PDF bill is buried in email.
-                  </p>
-                </div>
-              </Tilt3DCard>
+              <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
+                <span className="text-overline text-[var(--text-muted)]">
+                  The problem
+                </span>
+                <h2 className="text-title text-[var(--text)]">
+                  Return windows close quietly. Invoices disappear.
+                </h2>
+                <p className="max-w-[560px] text-body text-[var(--text-muted)]">
+                  You buy something online, and by the time you notice an issue
+                  the return window has closed. Months later a warranty claim
+                  fails because the invoice is buried in your email.
+                </p>
+              </div>
 
-              <Tilt3DCard>
-                <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
-                  <span className="text-overline text-[var(--urgent)]">
-                    The solution
-                  </span>
-                  <h2 className="text-title text-[var(--text)]">
-                    One calm place for deadlines and bills.
-                  </h2>
-                  <p className="text-body text-[var(--text-muted)]">
-                    Log a purchase in seconds, see your return and warranty countdowns
-                    at a glance, attach the invoice privately, and let ReturnRadar
-                    nudge you at 9:00 AM before a window closes.
-                  </p>
-                </div>
-              </Tilt3DCard>
+              <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
+                <span className="text-overline text-[var(--urgent)]">
+                  The solution
+                </span>
+                <h2 className="text-title text-[var(--text)]">
+                  One calm place for every deadline.
+                </h2>
+                <p className="max-w-[560px] text-body text-[var(--text-muted)]">
+                  Log a purchase in seconds, see return and warranty countdowns
+                  at a glance, attach the invoice privately, and get a reminder
+                  at 9:00 AM before a window closes.
+                </p>
+              </div>
             </div>
-          </ScrollReveal>
+          </FadeUpSection>
         </section>
 
         {/* 05. Features */}
