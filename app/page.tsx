@@ -30,8 +30,6 @@ export const metadata: Metadata = {
     "Add a purchase in under 15 seconds, keep invoices private, and get 9:00 AM email and web push reminders before return or warranty deadlines pass.",
 };
 
-const SELLERS = ["Amazon India", "Flipkart", "Myntra", "Croma", "Any seller"];
-
 const FEATURES = [
   {
     icon: Clock,
@@ -284,22 +282,17 @@ export default function LandingPage() {
           <HeroRadarVisual />
         </section>
 
-        {/* 02. Supported Sellers Bar */}
-        <section className="border-y border-[var(--border)] bg-[var(--surface)] py-6">
-          <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-10">
+        {/* 4.3 Works-with line */}
+        <section className="border-y border-[var(--border)] py-5">
+          <div
+            className={`flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center ${CONTAINER_CLASS}`}
+          >
             <span className="text-overline text-[var(--text-muted)]">
-              Built for Indian shoppers
+              Works with purchases from any store
             </span>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {SELLERS.map((seller) => (
-                <span
-                  key={seller}
-                  className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1 text-caption font-semibold text-[var(--text)]"
-                >
-                  {seller}
-                </span>
-              ))}
-            </div>
+            <p className="text-body text-[var(--text-muted)]">
+              Amazon, Flipkart, Myntra, Croma and more
+            </p>
           </div>
         </section>
 
