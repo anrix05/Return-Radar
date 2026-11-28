@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Package, PlusCircle, Settings } from "lucide-react";
+import { Home, Package, Plus, PlusCircle, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ReturnRadarLogo } from "@/components/ui/logo";
 
@@ -118,12 +118,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Top Header */}
-        <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 md:hidden">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 md:hidden">
           <Link
             href="/"
             className="flex min-h-[44px] items-center rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
           >
             <ReturnRadarLogo variant="mark" size={26} />
+          </Link>
+          <Link
+            href="/purchases/new"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-[var(--primary)] px-3 py-1.5 text-caption font-semibold text-[var(--on-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Add
           </Link>
         </header>
 

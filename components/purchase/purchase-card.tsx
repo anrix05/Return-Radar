@@ -33,7 +33,7 @@ export interface PurchaseCardProps {
 
 function renderSmartProductIcon(productName: string, isWarranty?: boolean) {
   const n = productName.toLowerCase();
-  if (/\b(watch|band|fitbit|garmin)\b/.test(n))
+  if (/\b(watch|smartwatch|band|fitbit|garmin|noise|halo|boat|amazfit|fire-boltt)\b/.test(n))
     return <Watch className="h-5 w-5" />;
   if (/\b(phone|iphone|pixel|galaxy|oneplus|redmi|realme|nothing)\b/.test(n))
     return <Smartphone className="h-5 w-5" />;

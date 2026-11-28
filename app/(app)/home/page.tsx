@@ -118,21 +118,21 @@ async function HomeContent() {
       </Link>
 
       {/* Clean Stats Row */}
-      <section aria-label="Purchase summary" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4">
-          <p className="text-caption text-[var(--text-muted)]">Purchases</p>
+      <section aria-label="Purchase summary" className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
+          <p className="truncate text-caption text-[var(--text-muted)]">Purchases</p>
           <p className="mt-1 text-heading text-[var(--text)]">
             {stats.activePurchases}
           </p>
         </div>
-        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4">
-          <p className="text-caption text-[var(--text-muted)]">Warranties</p>
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
+          <p className="truncate text-caption text-[var(--text-muted)]">Warranties</p>
           <p className="mt-1 text-heading text-[var(--text)]">
             {stats.activeWarranties}
           </p>
         </div>
-        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4">
-          <p className="text-caption text-[var(--text-muted)]">Expiring soon</p>
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
+          <p className="truncate text-caption text-[var(--text-muted)]">Expiring</p>
           <p className="mt-1 text-heading text-[var(--text)]">
             {stats.expiringSoon}
           </p>

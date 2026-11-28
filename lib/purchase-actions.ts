@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { parseInrToPaise } from "@/lib/money";
+import { lookupProductImage } from "@/lib/product-image";
 import {
   cancelRemindersForDeadlines,
   syncRemindersForPurchase,
@@ -69,10 +70,13 @@ export async function createPurchaseAction(
     };
   }
 
-  if (parsed.data.image_url) {
+  const resolvedImageUrl =
+    parsed.data.image_url ?? (await lookupProductImage(parsed.data.product_name));
+
+  if (resolvedImageUrl) {
     await supabase
       .from("purchases")
-      .update({ image_url: parsed.data.image_url })
+      .update({ image_url: resolvedImageUrl })
       .eq("id", String(data))
       .eq("user_id", user.id);
   }
