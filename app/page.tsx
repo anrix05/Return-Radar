@@ -1,6 +1,7 @@
 import * as React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   Bell,
   Clock,
@@ -102,6 +103,7 @@ const FAQ_ITEMS: FaqItem[] = [
 ];
 
 async function getServerSignedIn(): Promise<boolean> {
+  await connection();
   try {
     const supabase = await createClient();
     const {
