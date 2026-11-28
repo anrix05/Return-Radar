@@ -10,11 +10,11 @@ export function HeroRadarVisual() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto flex w-full max-w-[320px] items-center justify-center py-6 sm:max-w-[380px] md:max-w-[440px] lg:py-4"
+      className="relative mx-auto flex w-full max-w-[343px] flex-col items-center gap-4 sm:block sm:max-w-[480px] sm:py-14 lg:max-w-[560px]"
     >
       {/* Soft radial tint behind the radar */}
       <div
-        className="pointer-events-none absolute inset-2 rounded-full opacity-65"
+        className="pointer-events-none absolute inset-4 rounded-full opacity-60"
         style={{
           background:
             "radial-gradient(circle at center, var(--urgent-tint) 0%, transparent 70%)",
@@ -22,7 +22,7 @@ export function HeroRadarVisual() {
       />
 
       {/* Radar emblem + rotating sweep */}
-      <div className="relative h-56 w-56 sm:h-68 sm:w-68 lg:h-80 lg:w-80">
+      <div className="relative mx-auto h-52 w-52 sm:h-64 sm:w-64 sm:-translate-x-10 md:h-[272px] md:w-[272px] lg:h-[336px] lg:w-[336px] lg:-translate-x-14">
         {/* Rotating radar sweep layer (12s linear loop, paused under prefers-reduced-motion) */}
         <svg
           className="absolute inset-0 h-full w-full animate-[spin_12s_linear_infinite]"
@@ -145,24 +145,27 @@ export function HeroRadarVisual() {
         </svg>
       </div>
 
-      {/* Floating chip 1: Urgent return */}
-      <div className="absolute left-0 top-1 flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] leading-4 text-[var(--text)] sm:px-3 sm:py-1.5 sm:text-caption">
-        <StatusChip status="urgent" className="rounded-full text-[10px]" />
-        <span className="font-medium">Smartphone · Return · 3 days left</span>
-      </div>
+      {/* Sample chips: stacked in a single column below the radar at 375px, anchored around the rings on sm+ */}
+      <div className="flex w-full flex-col gap-2 sm:contents">
+        {/* Chip 1: Urgent top-left */}
+        <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-caption text-[var(--text)] sm:absolute sm:left-0 sm:top-0 sm:w-fit">
+          <StatusChip status="urgent" className="rounded-full text-[10px]" />
+          <span className="font-medium">Smartphone · Return · 3 days left</span>
+        </div>
 
-      {/* Floating chip 2: Soon warranty */}
-      <div className="absolute right-0 top-16 flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] leading-4 text-[var(--text)] sm:top-20 sm:px-3 sm:py-1.5 sm:text-caption">
-        <StatusChip status="soon" className="rounded-full text-[10px]" />
-        <span className="font-medium">Laptop · Warranty · 12 days left</span>
-      </div>
+        {/* Chip 2: Soon right of the rings */}
+        <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-caption text-[var(--text)] sm:absolute sm:right-0 sm:top-16 sm:w-fit lg:top-20">
+          <StatusChip status="soon" className="rounded-full text-[10px]" />
+          <span className="font-medium">Laptop · Warranty · 12 days left</span>
+        </div>
 
-      {/* Floating chip 3: 9:00 AM reminder */}
-      <div className="absolute bottom-1 left-2 right-2 mx-auto flex w-fit max-w-full items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] leading-4 text-[var(--text)] sm:px-3 sm:py-1.5 sm:text-caption">
-        <Bell className="h-3.5 w-3.5 shrink-0 text-[var(--urgent)]" />
-        <span className="truncate font-medium">
-          Return window closes in 3 days · 9:00 AM
-        </span>
+        {/* Chip 3: Reminder bottom */}
+        <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-caption text-[var(--text)] sm:absolute sm:bottom-0 sm:left-1/2 sm:w-fit sm:-translate-x-1/2">
+          <Bell className="h-3.5 w-3.5 shrink-0 text-[var(--urgent)]" />
+          <span className="whitespace-nowrap font-medium">
+            Return window closes in 3 days · 9:00 AM
+          </span>
+        </div>
       </div>
     </div>
   );

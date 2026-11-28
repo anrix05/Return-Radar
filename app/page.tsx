@@ -158,7 +158,7 @@ async function NavAuthActions({ mobile = false }: { mobile?: boolean }) {
 }
 
 async function AddPurchaseCta({
-  label = "Add your first purchase",
+  label,
   inverted = false,
 }: {
   label?: string;
@@ -166,6 +166,8 @@ async function AddPurchaseCta({
 }) {
   const signedIn = await getServerSignedIn();
   const href = signedIn ? "/purchases/new" : "/signup";
+  const buttonLabel =
+    label ?? (signedIn ? "Add a purchase" : "Add your first purchase");
 
   return (
     <Link href={href} className="shrink-0">
@@ -177,7 +179,7 @@ async function AddPurchaseCta({
             : undefined
         }
       >
-        {label}
+        {buttonLabel}
       </Button>
     </Link>
   );
@@ -243,7 +245,7 @@ export default function LandingPage() {
       <main>
         {/* 4.2 Hero */}
         <section
-          className={`grid items-center gap-10 py-12 md:grid-cols-[1.22fr_1fr] md:py-16 lg:min-h-[560px] lg:gap-12 ${CONTAINER_CLASS}`}
+          className={`grid items-center gap-8 py-8 md:grid-cols-[1.22fr_1fr] md:py-10 lg:gap-12 lg:py-12 ${CONTAINER_CLASS}`}
         >
           <div className="flex flex-col items-start gap-5">
             <h1 className="text-[clamp(40px,6vw,64px)] font-bold leading-[1.05] tracking-[-0.02em] text-[var(--text)]">
