@@ -24,6 +24,7 @@ import {
 } from "@/components/landing/landing-interactive";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://returnradar.anrix.tech"),
   title: "ReturnRadar | Never lose track of a return window or warranty",
   description:
     "Add a purchase in under 15 seconds, keep invoices private, and get 9:00 AM email and web push reminders before return or warranty deadlines pass.",
@@ -50,7 +51,7 @@ const FEATURES = [
   },
   {
     icon: Bell,
-    title: "9:00 AM email and push reminders",
+    title: "9:00 AM reminders",
     description:
       "Reminders 3 days and 1 day before a return deadline and on the day itself, plus 30 and 7 days before a warranty ends.",
   },
@@ -244,10 +245,10 @@ export default function LandingPage() {
         </div>
       </StickyHeader>
 
-      <main>
+      <main className="flex flex-col gap-16 pb-16 lg:gap-24 lg:pb-24">
         {/* 4.2 Hero */}
         <section
-          className={`grid items-center gap-8 py-8 md:grid-cols-[1.22fr_1fr] md:py-10 lg:gap-12 lg:py-12 ${CONTAINER_CLASS}`}
+          className={`grid items-center gap-8 pt-8 md:grid-cols-[1.22fr_1fr] md:pt-10 lg:gap-12 lg:pt-12 ${CONTAINER_CLASS}`}
         >
           <div className="flex flex-col items-start gap-5">
             <h1 className="text-[clamp(40px,6vw,64px)] font-bold leading-[1.05] tracking-[-0.02em] text-[var(--text)]">
@@ -288,7 +289,7 @@ export default function LandingPage() {
         </section>
 
         {/* 4.3 Works-with line */}
-        <section className="py-8">
+        <section>
           <div className={CONTAINER_CLASS}>
             <div className="flex items-center gap-4">
               <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
@@ -312,7 +313,7 @@ export default function LandingPage() {
         </section>
 
         {/* 4.4 Problem and solution */}
-        <section className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+        <section className={CONTAINER_CLASS}>
           <FadeUpSection>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
@@ -349,7 +350,7 @@ export default function LandingPage() {
         {/* 4.5 Product preview */}
         <section
           id="product-preview"
-          className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}
+          className={CONTAINER_CLASS}
         >
           <FadeUpSection>
             <ProductPreviewSection />
@@ -357,7 +358,7 @@ export default function LandingPage() {
         </section>
 
         {/* 4.6 Features */}
-        <section id="features" className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+        <section id="features" className={CONTAINER_CLASS}>
           <FadeUpSection>
             <div className="mb-8 flex flex-col gap-1">
               <span className="text-overline text-[var(--text-muted)]">
@@ -395,7 +396,7 @@ export default function LandingPage() {
         {/* 4.7 How it works */}
         <section
           id="how-it-works"
-          className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}
+          className={CONTAINER_CLASS}
         >
           <FadeUpSection>
             <div className="mb-8 flex flex-col gap-1">
@@ -429,23 +430,25 @@ export default function LandingPage() {
         </section>
 
         {/* 4.8 FAQ */}
-        <section id="faq" className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+        <section id="faq" className={CONTAINER_CLASS}>
           <FadeUpSection>
-            <div className="mb-8 flex flex-col gap-1">
-              <span className="text-overline text-[var(--text-muted)]">FAQ</span>
-              <h2 className="text-[26px] font-bold leading-[32px] text-[var(--text)] md:text-[32px] md:leading-[40px]">
-                Common questions
-              </h2>
-            </div>
+            <div className="grid items-start gap-8 md:grid-cols-[0.75fr_1.45fr] lg:gap-12">
+              <div className="flex flex-col gap-1 md:sticky md:top-24">
+                <span className="text-overline text-[var(--text-muted)]">FAQ</span>
+                <h2 className="text-[26px] font-bold leading-[32px] text-[var(--text)] md:text-[32px] md:leading-[40px]">
+                  Common questions
+                </h2>
+              </div>
 
-            <div className="max-w-[880px]">
-              <FaqAccordion items={FAQ_ITEMS} />
+              <div className="w-full">
+                <FaqAccordion items={FAQ_ITEMS} />
+              </div>
             </div>
           </FadeUpSection>
         </section>
 
         {/* 4.9 Final CTA */}
-        <section className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+        <section className={CONTAINER_CLASS}>
           <FadeUpSection>
             <div className="flex flex-col items-start justify-between gap-6 rounded-[12px] bg-[var(--primary)] p-8 text-[var(--on-primary)] md:flex-row md:items-center md:p-10">
               <div className="flex flex-col gap-2">

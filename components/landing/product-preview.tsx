@@ -21,12 +21,12 @@ const PREVIEW_POINTS = [
 ];
 
 const COMPACT_CARD_CLASS =
-  "min-h-0 gap-2 p-2.5 [&>div]:gap-2 [&>div>div:first-child]:h-7 [&>div>div:first-child]:w-7 [&>div>div:first-child_svg]:h-3.5 [&>div>div:first-child_svg]:w-3.5 [&_h3]:text-[12.5px] [&_h3]:leading-[16px] [&_p]:hidden [&>div:last-child>span:first-child]:text-[20px] [&>div:last-child>span:first-child]:leading-[24px] [&>div:last-child>span:last-child]:text-[11px]";
+  "min-h-0 gap-4 px-3.5 py-3 [&>div>div:first-child]:hidden [&_h3]:text-[15px] [&_h3]:leading-[20px] [&_p]:hidden [&>div:last-child>span:first-child]:text-[24px] [&>div:last-child>span:first-child]:leading-[28px] [&>div:last-child>span:last-child]:text-[11px]";
 
 /**
  * Section 4.5 Product Preview: two balanced columns with copy + three feature rows
- * on the left, and a phone-style frame on a soft cream panel on the right built from
- * the real PurchaseCard, CountdownBadge, and StatusChip components.
+ * on the left, and a ~300px phone-style frame on a soft cream panel on the right
+ * built from the real PurchaseCard, CountdownBadge, and StatusChip components.
  */
 export function ProductPreviewSection() {
   return (
@@ -64,12 +64,12 @@ export function ProductPreviewSection() {
         </div>
       </div>
 
-      {/* Right column: soft darker cream panel with phone-style frame */}
+      {/* Right column: soft darker cream panel with ~300px phone-style frame */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none flex items-center justify-center rounded-[20px] border border-[var(--border)] bg-[var(--border)]/35 p-6 sm:p-8"
+        className="pointer-events-none select-none flex items-center justify-center rounded-[20px] border border-[var(--border)] bg-[var(--border)]/35 p-4 sm:p-5"
       >
-        <div className="w-full max-w-[260px] rounded-[26px] border border-[var(--border)] bg-[var(--bg)] p-3.5">
+        <div className="w-full max-w-[300px] rounded-[26px] border border-[var(--border)] bg-[var(--bg)] p-3.5">
           <div className="mb-3 flex items-center justify-between gap-2 px-0.5">
             <span className="text-[14px] font-semibold leading-[20px] text-[var(--text)]">
               Needs attention
