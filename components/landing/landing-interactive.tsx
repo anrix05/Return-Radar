@@ -1,10 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/ui/button";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function FadeUpSection({
@@ -49,27 +46,6 @@ export function FadeUpSection({
   );
 }
 
-export function ScrollReveal({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  delayMs?: number;
-  className?: string;
-}) {
-  return <div className={className}>{children}</div>;
-}
-
-export function Tilt3DCard({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return <div className={cn("h-full", className)}>{children}</div>;
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -77,11 +53,13 @@ export interface FaqItem {
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = React.useState<number | null>(0);
+  const baseId = React.useId();
 
   return (
     <div className="flex flex-col gap-3">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
+        const panelId = `${baseId}-panel-${idx}`;
         return (
           <div
             key={item.question}
@@ -90,6 +68,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
             <button
               type="button"
               aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-body font-semibold text-[var(--text)] cursor-pointer rounded-[12px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
             >
@@ -103,6 +82,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               />
             </button>
             <div
+              id={panelId}
               className={cn(
                 "grid transition-all duration-200 ease-out",
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
@@ -118,87 +98,6 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
         );
       })}
     </div>
-  );
-}
-
-export function LandingCtaGroup({
-  variant,
-}: {
-  variant: "nav" | "hero" | "banner";
-}) {
-  const [signedIn, setSignedIn] = React.useState(false);
-
-  React.useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) setSignedIn(true);
-    });
-  }, []);
-
-  if (variant === "nav") {
-    if (signedIn) {
-      return (
-        <Link href="/home">
-          <Button variant="primary">
-            Dashboard
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </Link>
-      );
-    }
-    return (
-      <div className="flex items-center gap-2">
-        <Link href="/login">
-          <Button variant="ghost">Sign in</Button>
-        </Link>
-        <Link href="/signup">
-          <Button variant="primary">Get started</Button>
-        </Link>
-      </div>
-    );
-  }
-
-  if (variant === "hero") {
-    if (signedIn) {
-      return (
-        <div className="flex flex-wrap gap-3 pt-1">
-          <Link href="/home">
-            <Button variant="primary">
-              Go to Dashboard
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </Link>
-          <Link href="/purchases/new">
-            <Button variant="secondary">Add purchase</Button>
-          </Link>
-        </div>
-      );
-    }
-    return (
-      <div className="flex flex-wrap gap-3 pt-1">
-        <Link href="/signup">
-          <Button variant="primary">
-            Get started free
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </Link>
-        <Link href="/login">
-          <Button variant="secondary">Sign in</Button>
-        </Link>
-      </div>
-    );
-  }
-
-  return (
-    <Link href={signedIn ? "/home" : "/signup"} className="shrink-0">
-      <Button
-        variant="secondary"
-        className="bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--surface)]"
-      >
-        {signedIn ? "Go to Dashboard" : "Get started free"}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </Button>
-    </Link>
   );
 }
 

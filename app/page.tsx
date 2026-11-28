@@ -18,11 +18,8 @@ import { ProductPreviewSection } from "@/components/landing/product-preview";
 import {
   FadeUpSection,
   FaqAccordion,
-  LandingCtaGroup,
   MobileLandingMenu,
-  ScrollReveal,
   StickyHeader,
-  Tilt3DCard,
   type FaqItem,
 } from "@/components/landing/landing-interactive";
 
@@ -475,45 +472,77 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-8">
-        <div className="mx-auto flex max-w-[1360px] flex-col gap-6 px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/"
-              className="inline-flex min-h-[44px] items-center rounded-[10px]"
-            >
-              <ReturnRadarLogo variant="mark" size={22} />
-            </Link>
+      {/* 4.10 Footer */}
+      <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-10">
+        <div className={`flex flex-col gap-6 ${CONTAINER_CLASS}`}>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+            <div className="flex flex-col gap-1.5">
+              <Link
+                href="/"
+                className="inline-flex min-h-[44px] w-fit items-center rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+              >
+                <ReturnRadarLogo variant="mark" size={24} />
+              </Link>
+              <p className="text-caption text-[var(--text-muted)]">
+                Track. Be Notified. Stay Covered.
+              </p>
+            </div>
+
             <nav
               aria-label="Footer navigation"
-              className="flex flex-wrap items-center gap-5 text-caption font-medium text-[var(--text-muted)]"
+              className="flex flex-wrap items-center gap-x-6 gap-y-2 text-caption font-medium text-[var(--text-muted)]"
             >
-              <a href="#features" className="hover:text-[var(--text)]">
+              <a
+                href="#features"
+                className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]"
+              >
                 Features
               </a>
-              <a href="#how-it-works" className="hover:text-[var(--text)]">
+              <a
+                href="#how-it-works"
+                className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]"
+              >
                 How it works
               </a>
-              <a href="#faq" className="hover:text-[var(--text)]">
+              <a
+                href="#faq"
+                className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]"
+              >
                 FAQ
               </a>
-              <Link href="/login" className="hover:text-[var(--text)]">
-                Sign in
+              <Link
+                href="/login"
+                className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]"
+              >
+                Log in
               </Link>
-              <Link href="/signup" className="hover:text-[var(--text)]">
+              <Link
+                href="/signup"
+                className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]"
+              >
                 Get started
               </Link>
-              <Link href="/privacy" className="hover:text-[var(--text)]">
-                Privacy Policy
+              <Link
+                href="/privacy"
+                className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]"
+              >
+                Privacy policy
               </Link>
-              <Link href="/terms" className="hover:text-[var(--text)]">
+              <Link
+                href="/terms"
+                className="inline-flex min-h-[44px] items-center hover:text-[var(--text)]"
+              >
                 Terms
               </Link>
             </nav>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-4 text-caption text-[var(--text-muted)]">
+
+          <div className="flex flex-col justify-between gap-2 border-t border-[var(--border)] pt-5 text-caption text-[var(--text-muted)] sm:flex-row sm:items-center">
             <span>© 2026 ReturnRadar. All rights reserved.</span>
-            <span>Track. Be Notified. Stay Covered.</span>
+            <span>
+              Brand names mentioned belong to their owners. ReturnRadar is not
+              affiliated with them.
+            </span>
           </div>
         </div>
       </footer>
