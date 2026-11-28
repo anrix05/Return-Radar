@@ -306,45 +306,53 @@ export function PurchaseForm({
       deadlines,
     };
 
-    const result =
-      mode === "create"
-        ? await createPurchaseAction(payload)
-        : await updatePurchaseAction(initialData!.id, payload);
+    try {
+      const result =
+        mode === "create"
+          ? await createPurchaseAction(payload)
+          : await updatePurchaseAction(initialData!.id, payload);
 
-    if (!result.ok) {
-      setSubmitting(false);
-      setErrorMsg(result.error);
-      showToast(result.error, "error");
-      return;
-    }
-
-    if (mode === "create" && attachedFile) {
-      const fd = new FormData();
-      fd.append("file", attachedFile);
-      fd.append("purchaseId", result.data.id);
-      fd.append("docType", "invoice");
-      const uploadRes = await fetch("/api/documents", {
-        method: "POST",
-        body: fd,
-      });
-      if (!uploadRes.ok) {
-        const uploadErr = await uploadRes.json().catch(() => ({}));
-        showToast(
-          uploadErr.error ?? "Purchase saved, but document upload failed.",
-          "error"
-        );
-        setSubmitting(false);
-        router.push(`/purchases/${result.data.id}`);
+      if (!result.ok) {
+        setErrorMsg(result.error);
+        showToast(result.error, "error");
         return;
       }
-    }
 
-    setSubmitting(false);
-    showToast(
-      mode === "create" ? "Purchase saved." : "Purchase updated.",
-      "success"
-    );
-    router.push(`/purchases/${result.data.id}`);
+      if (mode === "create" && attachedFile) {
+        const fd = new FormData();
+        fd.append("file", attachedFile);
+        fd.append("purchaseId", result.data.id);
+        fd.append("docType", "invoice");
+        const uploadRes = await fetch("/api/documents", {
+          method: "POST",
+          body: fd,
+        });
+        if (!uploadRes.ok) {
+          const uploadErr = await uploadRes.json().catch(() => ({}));
+          showToast(
+            uploadErr.error ?? "Purchase saved, but document upload failed.",
+            "error"
+          );
+          router.push(`/purchases/${result.data.id}`);
+          return;
+        }
+      }
+
+      showToast(
+        mode === "create" ? "Purchase saved." : "Purchase updated.",
+        "success"
+      );
+      router.push(`/purchases/${result.data.id}`);
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Could not save purchase. Please refresh the page and try again.";
+      setErrorMsg(msg);
+      showToast(msg, "error");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
