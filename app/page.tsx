@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
+  ArrowRight,
   Bell,
   Clock,
   FileLock2,
@@ -102,6 +103,8 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+const CONTAINER_CLASS = "mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8";
+
 async function getServerSignedIn(): Promise<boolean> {
   await connection();
   try {
@@ -155,12 +158,38 @@ async function NavAuthActions({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
+async function AddPurchaseCta({
+  label = "Add your first purchase",
+  inverted = false,
+}: {
+  label?: string;
+  inverted?: boolean;
+}) {
+  const signedIn = await getServerSignedIn();
+  const href = signedIn ? "/purchases/new" : "/signup";
+
+  return (
+    <Link href={href} className="shrink-0">
+      <Button
+        variant={inverted ? "secondary" : "primary"}
+        className={
+          inverted
+            ? "border-transparent bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--surface)]"
+            : undefined
+        }
+      >
+        {label}
+      </Button>
+    </Link>
+  );
+}
+
 export default function LandingPage() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
       {/* 4.1 Top Navigation */}
       <StickyHeader>
-        <div className="relative mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <div className={`relative flex items-center justify-between gap-4 py-3 ${CONTAINER_CLASS}`}>
           <Link
             href="/"
             className="flex min-h-[44px] items-center rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
@@ -213,30 +242,45 @@ export default function LandingPage() {
       </StickyHeader>
 
       <main>
-        {/* 01. Hero */}
-        <section className="mx-auto grid max-w-[1360px] items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 lg:gap-12 lg:px-10 lg:py-20">
-          <div className="animate-fade-up flex flex-col items-start gap-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-caption font-semibold text-[var(--text)]">
-              <span
-                className="h-2 w-2 rounded-full bg-[var(--urgent)] animate-pulse"
-                aria-hidden="true"
-              />
-              Track. Be Notified. Stay Covered.
-            </span>
-
-            <h1 className="text-heading text-[var(--text)] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[48px]">
-              Never lose track of a return window or warranty again.
+        {/* 4.2 Hero */}
+        <section
+          className={`grid items-center gap-10 py-12 md:grid-cols-[1.22fr_1fr] md:py-16 lg:min-h-[560px] lg:gap-12 ${CONTAINER_CLASS}`}
+        >
+          <div className="flex flex-col items-start gap-5">
+            <h1 className="text-[clamp(40px,6vw,64px)] font-bold leading-[1.05] tracking-[-0.02em] text-[var(--text)]">
+              Never lose track of a{" "}
+              <span className="text-[var(--urgent)]">return window</span>{" "}
+              again.
             </h1>
 
-            <p className="text-body text-[var(--text-muted)]">
-              Add a purchase in under 15 seconds, keep your invoices in one
-              private place, and get reminded before a deadline passes.
+            <p className="max-w-[65ch] text-[18px] leading-[28px] text-[var(--text-muted)]">
+              Add a purchase in under 15 seconds. ReturnRadar keeps your
+              invoices private and reminds you before every return and warranty
+              deadline passes.
             </p>
 
-            <LandingCtaGroup variant="hero" />
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <React.Suspense
+                fallback={
+                  <div className="h-[44px] w-[212px]" aria-hidden="true" />
+                }
+              >
+                <AddPurchaseCta />
+              </React.Suspense>
+              <a
+                href="#how-it-works"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-1 text-body font-medium text-[var(--text)] hover:text-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+              >
+                See how it works
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <p className="text-[12px] leading-[16px] text-[var(--text-muted)]">
+              Private by default. Email and push reminders.
+            </p>
           </div>
 
-          {/* Interactive Live Radar Scope */}
           <HeroRadarVisual />
         </section>
 
