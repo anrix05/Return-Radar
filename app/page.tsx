@@ -447,27 +447,31 @@ export default function LandingPage() {
           </FadeUpSection>
         </section>
 
-        {/* 08. Final CTA */}
-        <section className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 md:py-16">
-          <ScrollReveal>
-            <Tilt3DCard>
-              <div className="flex flex-col items-start justify-between gap-6 rounded-[12px] bg-[var(--primary)] p-8 text-[var(--on-primary)] md:flex-row md:items-center">
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-2 text-caption opacity-80">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                    <span>Private by default · Installable PWA</span>
-                  </div>
-                  <h2 className="text-heading">
-                    Track. Be Notified. Stay Covered.
-                  </h2>
-                  <p className="text-body opacity-85">
-                    Start tracking your purchases and invoices in under 15 seconds.
-                  </p>
+        {/* 4.9 Final CTA */}
+        <section className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+          <FadeUpSection>
+            <div className="flex flex-col items-start justify-between gap-6 rounded-[12px] bg-[var(--primary)] p-8 text-[var(--on-primary)] md:flex-row md:items-center md:p-10">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 opacity-80">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <span className="text-overline">Private by default</span>
                 </div>
-                <LandingCtaGroup variant="banner" />
+                <h2 className="text-[26px] font-bold leading-[32px] md:text-[32px] md:leading-[40px]">
+                  Don&apos;t let the next return window slip by.
+                </h2>
+                <p className="max-w-[65ch] text-body opacity-85">
+                  Add your first purchase in under 15 seconds.
+                </p>
               </div>
-            </Tilt3DCard>
-          </ScrollReveal>
+              <React.Suspense
+                fallback={
+                  <div className="h-[44px] w-[212px] shrink-0" aria-hidden="true" />
+                }
+              >
+                <AddPurchaseCta inverted />
+              </React.Suspense>
+            </div>
+          </FadeUpSection>
         </section>
       </main>
 
