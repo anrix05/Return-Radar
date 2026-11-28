@@ -21,7 +21,7 @@ export function HeroRadarVisual() {
       />
 
       {/* Radar emblem + rotating sweep (340px wide at 1440px) */}
-      <div className="relative mx-auto h-52 w-52 sm:h-64 sm:w-64 md:h-[280px] md:w-[280px] lg:h-[340px] lg:w-[340px]">
+      <div className="relative mx-auto h-52 w-52 sm:h-60 sm:w-60 md:h-[210px] md:w-[210px] md:-translate-x-8 lg:h-[340px] lg:w-[340px] lg:-translate-x-4">
         {/* Rotating radar sweep layer (12s linear loop, paused under prefers-reduced-motion) */}
         <svg
           className="absolute inset-0 h-full w-full animate-[spin_12s_linear_infinite]"
