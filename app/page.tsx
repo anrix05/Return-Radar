@@ -41,7 +41,7 @@ const FEATURES = [
   },
   {
     icon: Sparkles,
-    title: "15-second capture & presets",
+    title: "15-second capture and presets",
     description:
       "Pick a seller and category to preview typical return windows, or set your own dates.",
   },
@@ -49,13 +49,13 @@ const FEATURES = [
     icon: FileLock2,
     title: "Private invoice vault",
     description:
-      "Store JPG, PNG, WebP, or PDF invoices privately with 60-second signed links.",
+      "Store JPG, PNG, WebP or PDF invoices privately, shared only through links that expire in 60 seconds.",
   },
   {
     icon: Bell,
-    title: "9:00 AM email & push alerts",
+    title: "9:00 AM email and push reminders",
     description:
-      "Timely reminders 3 days, 1 day, and on the day for returns; 30 and 7 days for warranties.",
+      "Reminders 3 days and 1 day before a return deadline and on the day itself, plus 30 and 7 days before a warranty ends.",
   },
 ];
 
@@ -351,17 +351,14 @@ export default function LandingPage() {
           </FadeUpSection>
         </section>
 
-        {/* 05. Features */}
-        <section
-          id="features"
-          className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 md:py-12"
-        >
-          <ScrollReveal>
-            <div className="mb-6 flex flex-col gap-1">
+        {/* 4.6 Features */}
+        <section id="features" className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+          <FadeUpSection>
+            <div className="mb-8 flex flex-col gap-1">
               <span className="text-overline text-[var(--text-muted)]">
                 Features
               </span>
-              <h2 className="text-heading text-[var(--text)]">
+              <h2 className="text-[26px] font-bold leading-[32px] text-[var(--text)] md:text-[32px] md:leading-[40px]">
                 Focused on what actually matters
               </h2>
             </div>
@@ -370,23 +367,24 @@ export default function LandingPage() {
               {FEATURES.map((feat) => {
                 const Icon = feat.icon;
                 return (
-                  <Tilt3DCard key={feat.title}>
-                    <div className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--bg)] text-[var(--text)]">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <h3 className="text-title text-[var(--text)]">
-                        {feat.title}
-                      </h3>
-                      <p className="text-caption text-[var(--text-muted)]">
-                        {feat.description}
-                      </p>
+                  <div
+                    key={feat.title}
+                    className="flex h-full flex-col gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-5"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--bg)] text-[var(--text)]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                  </Tilt3DCard>
+                    <h3 className="text-title text-[var(--text)]">
+                      {feat.title}
+                    </h3>
+                    <p className="text-caption text-[var(--text-muted)]">
+                      {feat.description}
+                    </p>
+                  </div>
                 );
               })}
             </div>
-          </ScrollReveal>
+          </FadeUpSection>
         </section>
 
         {/* 06. How It Works */}
