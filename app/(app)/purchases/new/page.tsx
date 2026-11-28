@@ -16,22 +16,22 @@ import { Skeleton } from "@/components/ui/skeleton";
 async function NewPurchaseContent() {
   await connection();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+
+  const [
+    {
+      data: { user },
+    },
+    { data: profile },
+    presets,
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from("profiles").select("timezone").maybeSingle(),
+    listActivePolicyPresets(supabase),
+  ]);
 
   if (!user) {
     redirect("/login");
   }
-
-  const [{ data: profile }, presets] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("timezone")
-      .eq("id", user.id)
-      .single(),
-    listActivePolicyPresets(supabase),
-  ]);
 
   return (
     <PurchaseForm

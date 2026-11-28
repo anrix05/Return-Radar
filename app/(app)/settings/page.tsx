@@ -15,27 +15,29 @@ import { SettingsForm } from "@/components/settings/settings-form";
 async function SettingsContent() {
   await connection();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
 
-  if (!user) {
-    redirect("/login");
-  }
-
-  const [{ data: profile }, { count: subCount }] = await Promise.all([
+  const [
+    {
+      data: { user },
+    },
+    { data: profile },
+    { count: subCount },
+  ] = await Promise.all([
+    supabase.auth.getUser(),
     supabase
       .from("profiles")
       .select(
         "timezone, email_reminders, push_reminders, return_offsets, warranty_offsets"
       )
-      .eq("id", user.id)
-      .single(),
+      .maybeSingle(),
     supabase
       .from("push_subscriptions")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", user.id),
+      .select("id", { count: "exact", head: true }),
   ]);
+
+  if (!user) {
+    redirect("/login");
+  }
 
   return (
     <SettingsForm

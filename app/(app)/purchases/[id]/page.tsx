@@ -40,40 +40,33 @@ async function PurchaseDetailContent({
   const { id } = await params;
   await connection();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [
+    {
+      data: { user },
+    },
+    { data: purchase },
+    { data: deadlines },
+    { data: documents },
+    { data: profile },
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from("purchases").select("*").eq("id", id).maybeSingle(),
+    supabase
+      .from("deadlines")
+      .select("*")
+      .eq("purchase_id", id)
+      .order("due_date", { ascending: true }),
+    supabase
+      .from("documents")
+      .select("id, original_filename, doc_type, mime_type, size_bytes, created_at")
+      .eq("purchase_id", id)
+      .order("created_at", { ascending: false }),
+    supabase.from("profiles").select("timezone").maybeSingle(),
+  ]);
 
   if (!user) {
     redirect("/login");
   }
-
-  const [{ data: purchase }, { data: deadlines }, { data: documents }, { data: profile }] =
-    await Promise.all([
-      supabase
-        .from("purchases")
-        .select("*")
-        .eq("id", id)
-        .eq("user_id", user.id)
-        .maybeSingle(),
-      supabase
-        .from("deadlines")
-        .select("*")
-        .eq("purchase_id", id)
-        .eq("user_id", user.id)
-        .order("due_date", { ascending: true }),
-      supabase
-        .from("documents")
-        .select("id, original_filename, doc_type, mime_type, size_bytes, created_at")
-        .eq("purchase_id", id)
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false }),
-      supabase
-        .from("profiles")
-        .select("timezone")
-        .eq("id", user.id)
-        .single(),
-    ]);
 
   if (!purchase) {
     notFound();

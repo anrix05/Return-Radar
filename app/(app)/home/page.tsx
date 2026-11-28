@@ -28,29 +28,27 @@ import { HomeSearchBar } from "@/components/home/home-search-bar";
 async function HomeContent() {
   await connection();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+
+  const [
+    {
+      data: { user },
+    },
+    { data: profile },
+    { data: purchases, error: purchasesErr },
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from("profiles").select("display_name, timezone").maybeSingle(),
+    supabase
+      .from("purchases")
+      .select(
+        "id, product_name, seller, price_paise, image_url, purchase_date, status, created_at, deadlines(id, type, label, due_date, status)"
+      )
+      .order("created_at", { ascending: false }),
+  ]);
 
   if (!user) {
     redirect("/login");
   }
-
-  const [{ data: profile }, { data: purchases, error: purchasesErr }] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select("display_name, timezone")
-        .eq("id", user.id)
-        .single(),
-      supabase
-        .from("purchases")
-        .select(
-          "id, product_name, seller, price_paise, image_url, purchase_date, status, created_at, deadlines(id, type, label, due_date, status)"
-        )
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false }),
-    ]);
 
   if (purchasesErr) {
     return (

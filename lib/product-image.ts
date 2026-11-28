@@ -13,7 +13,10 @@ export async function lookupViaGoogleCse(q: string): Promise<string | null> {
     endpoint.searchParams.set("imgSize", "medium");
     endpoint.searchParams.set("q", `${q} product`);
 
-    const res = await fetch(endpoint.toString(), { next: { revalidate: 3600 } });
+    const res = await fetch(endpoint.toString(), {
+      signal: AbortSignal.timeout(2500),
+      next: { revalidate: 3600 },
+    });
     if (!res.ok) return null;
 
     const json = (await res.json()) as {
@@ -32,6 +35,32 @@ export async function lookupViaGoogleCse(q: string): Promise<string | null> {
   }
 }
 
+export async function lookupViaBingImages(q: string): Promise<string | null> {
+  try {
+    const searchQuery = `${q} product`;
+    const res = await fetch(
+      `https://www.bing.com/images/search?q=${encodeURIComponent(searchQuery)}&form=HDRSC2`,
+      {
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+          "Accept-Language": "en-IN,en;q=0.9",
+        },
+        signal: AbortSignal.timeout(2500),
+        next: { revalidate: 3600 },
+      }
+    );
+    if (!res.ok) return null;
+
+    const html = await res.text();
+    const match = html.match(/https:\/\/tse\d+\.mm\.bing\.net\/th\/id\/[^"&]+/);
+    if (!match?.[0]) return null;
+    return match[0].replace(/&amp;/g, "&");
+  } catch {
+    return null;
+  }
+}
+
 export async function lookupViaDuckDuckGo(q: string): Promise<string | null> {
   try {
     const searchQuery = `${q} product`;
@@ -42,6 +71,7 @@ export async function lookupViaDuckDuckGo(q: string): Promise<string | null> {
           "User-Agent":
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         },
+        signal: AbortSignal.timeout(2500),
         next: { revalidate: 3600 },
       }
     );
@@ -58,6 +88,7 @@ export async function lookupViaDuckDuckGo(q: string): Promise<string | null> {
           "User-Agent":
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         },
+        signal: AbortSignal.timeout(2500),
         next: { revalidate: 3600 },
       }
     );
@@ -82,6 +113,9 @@ export async function lookupViaDuckDuckGo(q: string): Promise<string | null> {
 export async function lookupProductImage(q: string): Promise<string | null> {
   const clean = q.trim().slice(0, 100);
   if (clean.length < 2) return null;
-  return (await lookupViaGoogleCse(clean)) ?? (await lookupViaDuckDuckGo(clean));
+  return (
+    (await lookupViaGoogleCse(clean)) ??
+    (await lookupViaBingImages(clean)) ??
+    (await lookupViaDuckDuckGo(clean))
+  );
 }
-

@@ -20,29 +20,27 @@ import { PurchasesList } from "@/components/purchase/purchases-list";
 async function PurchasesListLoader() {
   await connection();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+
+  const [
+    {
+      data: { user },
+    },
+    { data: purchases, error: purchasesErr },
+    { data: profile },
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase
+      .from("purchases")
+      .select(
+        "id, product_name, seller, price_paise, image_url, purchase_date, status, created_at, deadlines(id, type, label, due_date, status)"
+      )
+      .order("created_at", { ascending: false }),
+    supabase.from("profiles").select("timezone").maybeSingle(),
+  ]);
 
   if (!user) {
     redirect("/login");
   }
-
-  const [{ data: purchases, error: purchasesErr }, { data: profile }] =
-    await Promise.all([
-      supabase
-        .from("purchases")
-        .select(
-          "id, product_name, seller, price_paise, image_url, purchase_date, status, created_at, deadlines(id, type, label, due_date, status)"
-        )
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false }),
-      supabase
-        .from("profiles")
-        .select("timezone")
-        .eq("id", user.id)
-        .single(),
-    ]);
 
   if (purchasesErr) {
     return (
