@@ -64,19 +64,19 @@ const STEPS = [
     step: "01",
     title: "Add a purchase in 15 seconds",
     description:
-      "Enter product name, seller, price, and date. Optionally attach your invoice photo or PDF.",
+      "Enter the product, seller, price and date. Attach your invoice photo or PDF if you have it.",
   },
   {
     step: "02",
     title: "Get reminded before it closes",
     description:
-      "ReturnRadar schedules email and web push alerts at 9:00 AM in your timezone.",
+      "ReturnRadar sends email and push reminders at 9:00 AM in your timezone.",
   },
   {
     step: "03",
     title: "Mark returned or kept",
     description:
-      "Returning cancels remaining alerts. Keeping marks the return done while warranty tracking continues.",
+      "Returning cancels the remaining return alerts. Keeping marks the return done while warranty tracking continues.",
   },
 ];
 
@@ -387,39 +387,40 @@ export default function LandingPage() {
           </FadeUpSection>
         </section>
 
-        {/* 06. How It Works */}
+        {/* 4.7 How it works */}
         <section
           id="how-it-works"
-          className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 md:py-16"
+          className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}
         >
-          <ScrollReveal>
-            <div className="mb-6 flex flex-col gap-1">
+          <FadeUpSection>
+            <div className="mb-8 flex flex-col gap-1">
               <span className="text-overline text-[var(--text-muted)]">
                 How it works
               </span>
-              <h2 className="text-heading text-[var(--text)]">
+              <h2 className="text-[26px] font-bold leading-[32px] text-[var(--text)] md:text-[32px] md:leading-[40px]">
                 Three steps, zero chore
               </h2>
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
               {STEPS.map((item) => (
-                <Tilt3DCard key={item.step}>
-                  <div className="flex h-full flex-col gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6">
-                    <span className="text-display text-[var(--urgent)]">
-                      {item.step}
-                    </span>
-                    <h3 className="text-title text-[var(--text)]">
-                      {item.title}
-                    </h3>
-                    <p className="text-body text-[var(--text-muted)]">
-                      {item.description}
-                    </p>
-                  </div>
-                </Tilt3DCard>
+                <div
+                  key={item.step}
+                  className="flex h-full flex-col gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-6"
+                >
+                  <span className="text-display text-[var(--urgent)]">
+                    {item.step}
+                  </span>
+                  <h3 className="text-title text-[var(--text)]">
+                    {item.title}
+                  </h3>
+                  <p className="text-body text-[var(--text-muted)]">
+                    {item.description}
+                  </p>
+                </div>
               ))}
             </div>
-          </ScrollReveal>
+          </FadeUpSection>
         </section>
 
         {/* 07. FAQ */}
