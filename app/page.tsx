@@ -14,7 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { ReturnRadarLogo } from "@/components/ui/logo";
 import { HeroRadarVisual } from "@/components/landing/hero-radar";
-import { ProductPreviewSection } from "@/components/landing/product-preview";
+import { KeepTheBillIllustration } from "@/components/landing/keep-the-bill-illustration";
 import {
   FadeUpSection,
   FaqAccordion,
@@ -347,13 +347,35 @@ export default function LandingPage() {
           </FadeUpSection>
         </section>
 
-        {/* 4.5 Product preview */}
+        {/* 4.5 Keep it simple */}
         <section
           id="product-preview"
           className={CONTAINER_CLASS}
         >
           <FadeUpSection>
-            <ProductPreviewSection />
+            <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+              <div className="flex flex-col items-start gap-4">
+                <span className="text-overline text-[var(--text-muted)]">
+                  Keep it simple
+                </span>
+                <h2 className="text-[26px] font-bold leading-[32px] text-[var(--text)] md:text-[32px] md:leading-[40px]">
+                  Keep the bill. Beat the deadline.
+                </h2>
+                <p className="max-w-[65ch] text-body text-[var(--text-muted)]">
+                  Store the invoice with the purchase and let ReturnRadar watch
+                  the clock for you.
+                </p>
+                <a
+                  href="#how-it-works"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-1 text-body font-medium text-[var(--text)] hover:text-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+                >
+                  See how it works
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+
+              <KeepTheBillIllustration />
+            </div>
           </FadeUpSection>
         </section>
 
