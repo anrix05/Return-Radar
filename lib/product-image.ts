@@ -1,3 +1,36 @@
+export async function lookupViaSerper(q: string): Promise<string | null> {
+  const apiKey = process.env.SERPER_API_KEY;
+  if (!apiKey) return null;
+
+  try {
+    const res = await fetch("https://google.serper.dev/images", {
+      method: "POST",
+      headers: {
+        "X-API-KEY": apiKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ q: `${q} product`, gl: "in", num: 3 }),
+      signal: AbortSignal.timeout(2500),
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return null;
+
+    const json = (await res.json()) as {
+      images?: Array<{ imageUrl?: string; thumbnailUrl?: string }>;
+    };
+
+    const first = (json.images ?? []).find(
+      (img) =>
+        (img.thumbnailUrl && img.thumbnailUrl.startsWith("https://")) ||
+        (img.imageUrl && img.imageUrl.startsWith("https://"))
+    );
+
+    return first?.thumbnailUrl ?? first?.imageUrl ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function lookupViaGoogleCse(q: string): Promise<string | null> {
   const apiKey = process.env.GOOGLE_CSE_API_KEY;
   const cx = process.env.GOOGLE_CSE_CX;
@@ -114,6 +147,7 @@ export async function lookupProductImage(q: string): Promise<string | null> {
   const clean = q.trim().slice(0, 100);
   if (clean.length < 2) return null;
   return (
+    (await lookupViaSerper(clean)) ??
     (await lookupViaGoogleCse(clean)) ??
     (await lookupViaBingImages(clean)) ??
     (await lookupViaDuckDuckGo(clean))
