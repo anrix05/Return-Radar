@@ -147,13 +147,13 @@ export function HeroRadarVisual() {
 
       {/* Floating chip 1: Urgent return */}
       <div className="absolute left-0 top-1 flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] leading-4 text-[var(--text)] sm:px-3 sm:py-1.5 sm:text-caption">
-        <StatusChip status="urgent" label="Urgent" className="px-2 py-0.5 text-[10px]" />
+        <StatusChip status="urgent" className="rounded-full text-[10px]" />
         <span className="font-medium">Smartphone · Return · 3 days left</span>
       </div>
 
       {/* Floating chip 2: Soon warranty */}
       <div className="absolute right-0 top-16 flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] leading-4 text-[var(--text)] sm:top-20 sm:px-3 sm:py-1.5 sm:text-caption">
-        <StatusChip status="soon" label="Soon" className="px-2 py-0.5 text-[10px]" />
+        <StatusChip status="soon" className="rounded-full text-[10px]" />
         <span className="font-medium">Laptop · Warranty · 12 days left</span>
       </div>
 
