@@ -83,23 +83,27 @@ const STEPS = [
 const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Is ReturnRadar free to use?",
-    answer:
-      "Yes. ReturnRadar is built for personal purchase, return, and warranty tracking with no paid tiers or clutter.",
+    answer: "Yes, ReturnRadar is free to use.",
   },
   {
     question: "Are my invoices and purchase details private?",
     answer:
-      "Yes. Every table uses Row Level Security scoped to your account, and invoices live in a private storage bucket served only via 60-second signed URLs.",
+      "Yes. Your data is visible only to you. Invoices are stored in a private vault and opened through links that expire after 60 seconds. You can delete your account and all your data from Settings.",
   },
   {
     question: "How do seller policy presets work?",
     answer:
-      "When you select a supported seller and category (like Amazon India, Flipkart, Myntra, or Croma), ReturnRadar shows a provisional suggestion with a link to the official policy. You choose whether to apply, edit, or ignore it.",
+      "When you pick a seller and category, ReturnRadar suggests a typical return window and warranty length. Policies vary, so every date is editable and we ask you to verify it with the seller.",
   },
   {
     question: "Can I customize when reminders are sent?",
     answer:
-      "Yes. In Settings you can change your timezone, toggle email or web push channels, and customize your return and warranty reminder day offsets.",
+      "Yes. By default you get reminders at 9:00 AM in your timezone: 3 days, 1 day and on the day for returns, and 30 and 7 days for warranties. You can change the schedule in Settings.",
+  },
+  {
+    question: "Does it work on my phone?",
+    answer:
+      "Yes. ReturnRadar is an installable web app. Add it to your home screen for push reminders.",
   },
 ];
 
@@ -427,21 +431,20 @@ export default function LandingPage() {
           </FadeUpSection>
         </section>
 
-        {/* 07. FAQ */}
-        <section
-          id="faq"
-          className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 md:py-12"
-        >
-          <ScrollReveal>
-            <div className="mb-6 flex flex-col gap-1">
+        {/* 4.8 FAQ */}
+        <section id="faq" className={`py-16 lg:py-24 ${CONTAINER_CLASS}`}>
+          <FadeUpSection>
+            <div className="mb-8 flex flex-col gap-1">
               <span className="text-overline text-[var(--text-muted)]">FAQ</span>
-              <h2 className="text-heading text-[var(--text)]">
+              <h2 className="text-[26px] font-bold leading-[32px] text-[var(--text)] md:text-[32px] md:leading-[40px]">
                 Common questions
               </h2>
             </div>
 
-            <FaqAccordion items={FAQ_ITEMS} />
-          </ScrollReveal>
+            <div className="max-w-[880px]">
+              <FaqAccordion items={FAQ_ITEMS} />
+            </div>
+          </FadeUpSection>
         </section>
 
         {/* 08. Final CTA */}
