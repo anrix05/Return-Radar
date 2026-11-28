@@ -287,16 +287,26 @@ export default function LandingPage() {
         </section>
 
         {/* 4.3 Works-with line */}
-        <section className="border-y border-[var(--border)] py-5">
-          <div
-            className={`flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center ${CONTAINER_CLASS}`}
-          >
-            <span className="text-overline text-[var(--text-muted)]">
-              Works with purchases from any store
-            </span>
-            <p className="text-body text-[var(--text-muted)]">
-              Amazon, Flipkart, Myntra, Croma and more
-            </p>
+        <section className="py-8">
+          <div className={CONTAINER_CLASS}>
+            <div className="flex items-center gap-4">
+              <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
+              <p className="text-center text-overline text-[var(--text-muted)]">
+                Works with purchases from any store
+              </p>
+              <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-3 text-center sm:flex sm:items-center sm:justify-center sm:gap-12 lg:gap-16">
+              {["Amazon", "Flipkart", "Myntra", "Croma"].map((store) => (
+                <span
+                  key={store}
+                  className="text-[20px] font-medium leading-[28px] text-[var(--text-muted)]"
+                >
+                  {store}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
