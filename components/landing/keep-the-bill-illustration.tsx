@@ -33,9 +33,14 @@ const BARCODE_BARS: Array<{ x: number; w: number }> = [
 const RECEIPT_PATH =
   "M 126 42 L 274 42 L 274 246 L 266.6 253 L 259.2 246 L 251.8 253 L 244.4 246 L 237 253 L 229.6 246 L 222.2 253 L 214.8 246 L 207.4 253 L 200 246 L 192.6 253 L 185.2 246 L 177.8 253 L 170.4 246 L 163 253 L 155.6 246 L 148.2 253 L 140.8 246 L 133.4 253 L 126 246 Z";
 
-export function KeepTheBillIllustration() {
-  return (
-    <div className="flex h-[260px] w-full items-center justify-center overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--border)]/35 md:h-[300px]">
+export function KeepTheBillIllustration({
+  framed = true,
+  className = "",
+}: {
+  framed?: boolean;
+  className?: string;
+} = {}) {
+  const svg = (
       <svg
         viewBox="0 0 400 300"
         className="h-full w-full max-w-[400px]"
@@ -217,6 +222,18 @@ export function KeepTheBillIllustration() {
           </text>
         </g>
       </svg>
+  );
+
+  if (!framed) {
+    return <div className={`flex w-full items-center justify-center ${className}`}>{svg}</div>;
+  }
+
+  return (
+    <div
+      className={`flex h-[260px] w-full items-center justify-center overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--border)]/35 md:h-[300px] ${className}`}
+    >
+      {svg}
     </div>
   );
 }
+
