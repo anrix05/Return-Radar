@@ -21,7 +21,7 @@ const PREVIEW_POINTS = [
 ];
 
 const COMPACT_CARD_CLASS =
-  "min-h-0 gap-2.5 p-3 [&>div]:gap-2.5 [&>div>div:first-child]:h-9 [&>div>div:first-child]:w-9 [&>div>div:first-child_svg]:h-4 [&>div>div:first-child_svg]:w-4 [&_h3]:text-[15px] [&_h3]:leading-[20px] [&_p]:hidden [&>div:last-child>span:first-child]:text-[24px] [&>div:last-child>span:first-child]:leading-[28px] [&>div:last-child>span:last-child]:text-[11px]";
+  "min-h-0 gap-2 p-2.5 [&>div]:gap-2 [&>div>div:first-child]:h-8 [&>div>div:first-child]:w-8 [&>div>div:first-child_svg]:h-4 [&>div>div:first-child_svg]:w-4 [&_h3]:text-[13.5px] [&_h3]:leading-[18px] [&_p]:hidden [&>div:last-child>span:first-child]:text-[22px] [&>div:last-child>span:first-child]:leading-[26px] [&>div:last-child>span:last-child]:text-[11px]";
 
 /**
  * Section 4.5 Product Preview: two balanced columns with copy + three feature rows
