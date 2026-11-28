@@ -160,7 +160,32 @@ export function LandingCtaGroup({
   );
 }
 
-export function MobileLandingMenu() {
+export function StickyHeader({ children }: { children: React.ReactNode }) {
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`sticky top-0 z-30 w-full max-w-[100vw] border-b bg-[var(--bg)] transition-colors duration-200 ${
+        scrolled ? "border-[var(--border)]" : "border-transparent"
+      }`}
+    >
+      {children}
+    </header>
+  );
+}
+
+export function MobileLandingMenu({
+  authSlot,
+}: {
+  authSlot?: React.ReactNode;
+}) {
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -176,32 +201,37 @@ export function MobileLandingMenu() {
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-full z-40 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-4">
-          <nav aria-label="Mobile landing navigation" className="flex flex-col gap-2">
+        <div className="absolute left-0 right-0 top-full z-40 border-b border-[var(--border)] bg-[var(--bg)] px-4 py-4">
+          <nav aria-label="Mobile landing navigation" className="flex flex-col gap-1">
             <a
               href="#features"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:bg-[var(--bg)]"
+              className="flex min-h-[44px] items-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:bg-[var(--surface)]"
             >
               Features
             </a>
             <a
               href="#how-it-works"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:bg-[var(--bg)]"
+              className="flex min-h-[44px] items-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:bg-[var(--surface)]"
             >
               How it works
             </a>
             <a
               href="#faq"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:bg-[var(--bg)]"
+              className="flex min-h-[44px] items-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:bg-[var(--surface)]"
             >
               FAQ
             </a>
-            <div className="pt-2 border-t border-[var(--border)]">
-              <LandingCtaGroup variant="nav" />
-            </div>
+            {authSlot && (
+              <div
+                onClick={() => setOpen(false)}
+                className="mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-3"
+              >
+                {authSlot}
+              </div>
+            )}
           </nav>
         </div>
       )}

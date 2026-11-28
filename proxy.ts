@@ -53,9 +53,9 @@ export async function proxy(request: NextRequest) {
   }
 
   if (session && isAuthRoute) {
-    const homeUrl = request.nextUrl.clone();
-    homeUrl.pathname = "/home";
-    return NextResponse.redirect(homeUrl);
+    const targetUrl = request.nextUrl.clone();
+    targetUrl.pathname = pathname === "/signup" ? "/purchases/new" : "/home";
+    return NextResponse.redirect(targetUrl);
   }
 
   return supabaseResponse;

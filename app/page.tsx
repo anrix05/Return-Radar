@@ -1,3 +1,4 @@
+import * as React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -7,6 +8,8 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
+import { Button } from "@/components/ui/button";
 import { ReturnRadarLogo } from "@/components/ui/logo";
 import { HeroRadarVisual } from "@/components/landing/hero-radar";
 import {
@@ -14,6 +17,7 @@ import {
   LandingCtaGroup,
   MobileLandingMenu,
   ScrollReveal,
+  StickyHeader,
   Tilt3DCard,
   type FaqItem,
 } from "@/components/landing/landing-interactive";
@@ -97,12 +101,64 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+async function getServerSignedIn(): Promise<boolean> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    return Boolean(session?.user);
+  } catch {
+    return false;
+  }
+}
+
+async function NavAuthActions({ mobile = false }: { mobile?: boolean }) {
+  const signedIn = await getServerSignedIn();
+
+  if (signedIn) {
+    return (
+      <Link href="/home" className={mobile ? "w-full" : undefined}>
+        <Button variant="primary" fullWidth={mobile}>
+          Dashboard
+        </Button>
+      </Link>
+    );
+  }
+
+  return (
+    <div
+      className={
+        mobile
+          ? "flex flex-col gap-2"
+          : "flex items-center gap-2"
+      }
+    >
+      <Link
+        href="/login"
+        className={
+          mobile
+            ? "flex min-h-[44px] w-full items-center justify-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+            : "inline-flex min-h-[44px] items-center rounded-[10px] px-3 text-body font-medium text-[var(--text)] hover:text-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+        }
+      >
+        Log in
+      </Link>
+      <Link href="/signup" className={mobile ? "w-full" : undefined}>
+        <Button variant="primary" fullWidth={mobile}>
+          Get started
+        </Button>
+      </Link>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      {/* Top Nav */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
+      {/* 4.1 Top Navigation */}
+      <StickyHeader>
+        <div className="relative mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
             className="flex min-h-[44px] items-center rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
@@ -114,23 +170,45 @@ export default function LandingPage() {
             aria-label="Landing sections"
             className="hidden items-center gap-6 text-body text-[var(--text-muted)] md:flex"
           >
-            <a href="#features" className="hover:text-[var(--text)]">
+            <a
+              href="#features"
+              className="inline-flex min-h-[44px] items-center px-1 hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] rounded-[10px]"
+            >
               Features
             </a>
-            <a href="#how-it-works" className="hover:text-[var(--text)]">
+            <a
+              href="#how-it-works"
+              className="inline-flex min-h-[44px] items-center px-1 hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] rounded-[10px]"
+            >
               How it works
             </a>
-            <a href="#faq" className="hover:text-[var(--text)]">
+            <a
+              href="#faq"
+              className="inline-flex min-h-[44px] items-center px-1 hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] rounded-[10px]"
+            >
               FAQ
             </a>
           </nav>
 
-          <div className="hidden md:block">
-            <LandingCtaGroup variant="nav" />
+          <div className="hidden md:flex md:min-w-[196px] md:justify-end">
+            <React.Suspense
+              fallback={<div className="h-[44px] w-[196px]" aria-hidden="true" />}
+            >
+              <NavAuthActions />
+            </React.Suspense>
           </div>
-          <MobileLandingMenu />
+
+          <MobileLandingMenu
+            authSlot={
+              <React.Suspense
+                fallback={<div className="h-[44px]" aria-hidden="true" />}
+              >
+                <NavAuthActions mobile />
+              </React.Suspense>
+            }
+          />
         </div>
-      </header>
+      </StickyHeader>
 
       <main>
         {/* 01. Hero */}
